@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout/admin-layout :: layout (~{::body})">
+
+<body>
+<section class="section spad">
+    <div class="container">
+
+        <div class="section-title">
+            <h3><span>Gestión</span> Torneos</h3>
+        </div>
+
+        <a th:href="@{/admin/torneos/nuevo}"
+           class="primary-btn mb-4">
+            Nuevo Torneo
+        </a>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Categoria</th>
+                    <th>Activo</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="torneo : ${torneos}">
+                    <td th:text="${torneo.id}"></td>
+                    <td>
+                        <a th:href="@{'/admin/torneos/' + ${torneo.id} + '/equipos'}"
+                           th:text="${torneo.nombre}">
+                        </a>
+                    </td>
+                    <td th:text="${torneo.categoria.nombre}"></td>
+                    <td th:text="${torneo.activo} ? 'Si' : 'No'"></td>
+                    <td>
+                        <a th:href="@{'/admin/torneos/editar/' + ${torneo.id}}"
+                           class="btn btn-sm btn-warning">
+                            Editar
+                        </a>
+
+                        <a th:href="@{'/admin/torneos/eliminar/' + ${torneo.id}}"
+                           class="btn btn-sm btn-danger">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</section>
+</body>
+</html>

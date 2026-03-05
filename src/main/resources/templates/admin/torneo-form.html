@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout/admin-layout :: layout (~{::body})">
+
+<body>
+<section class="section spad">
+  <div class="container">
+
+    <div class="section-title">
+      <h3><span th:text="${torneo.id == null} ? 'Nuevo' : 'Editar'"></span> Torneo</h3>
+    </div>
+
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+
+        <form th:action="@{/admin/torneos/guardar}"
+              th:object="${torneo}"
+              method="post">
+
+          <input type="hidden" th:field="*{id}" />
+
+          <div class="mb-3">
+            <label>Nombre</label>
+            <input type="text"
+                   class="form-control"
+                   th:field="*{nombre}"
+                   required>
+          </div>
+
+          <div class="mb-3">
+            <label>Categoría</label>
+            <select class="form-control"
+                    th:field="*{categoria.id}">
+              <option value="">Seleccione categoría</option>
+              <option th:each="cat : ${categorias}"
+                      th:value="${cat.id}"
+                      th:text="${cat.nombre}">
+              </option>
+            </select>
+          </div>
+
+          <div class="form-check mb-3">
+            <input type="checkbox"
+                   class="form-check-input"
+                   th:field="*{activo}">
+            <label class="form-check-label">Activo</label>
+          </div>
+
+          <button type="submit"
+                  class="btn btn-danger">
+            Guardar
+          </button>
+
+          <a th:href="@{/admin/torneos}"
+             class="btn btn-secondary">
+            Cancelar
+          </a>
+
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+</body>
+</html>

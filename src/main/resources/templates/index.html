@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Gestor | Torneos Futbol</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900&display=swap" rel="stylesheet">
+
+    <!-- Css Styles -->
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" th:href="@{/css/owl.carousel.min.css}">
+    <link rel="stylesheet" th:href="@{/css/magnific-popup.css}">
+    <link rel="stylesheet" th:href="@{/css/slicknav.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div id="preloder">
+    <div class="loader"></div>
+</div>
+
+<!-- Header -->
+<header class="header-section">
+    <div class="header__nav">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-2">
+                    <div class="logo">
+                        <a href="./index.html"><img th:src="@{/img/logo.png}" alt=""></a>
+                    </div>
+                </div>
+                <div class="col-lg-10 d-flex align-items-center justify-content-end">
+                    <div class="nav-menu">
+                        <form th:action="@{/logout}" method="post">
+                            <button type="submit" class="btn btn-outline-light btn-sm">
+                                Cerrar sesión
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-open">
+                <i class="fa fa-bars"></i>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+
+<section class="match-section set-bg" th:attr="data-setbg=@{/img/match/match-bg.jpg}">
+    <div class="container">
+        <div class="row">
+
+            <!-- PROXIMOS PARTIDOS -->
+            <div class="col-lg-6">
+                <div class="ms-content">
+                    <h4>Próximos partidos</h4>
+
+                    <div class="mc-table">
+                        <table>
+                            <tbody>
+
+                            <tr th:each="p : ${proximos}">
+
+                                <td class="left-team">
+                                    <h6 th:text="${p.equipoLocal.nombre}"></h6>
+                                </td>
+
+                                <td class="mt-content">
+
+                                    <div class="mc-op" th:text="${p.torneo.nombre}"></div>
+
+                                    <div class="mc-op"
+                                         th:text="${#temporals.format(p.fecha,'dd/MM/yyyy HH:mm')}">
+                                    </div>
+
+                                    <h4>VS</h4>
+                                </td>
+
+                                <td class="right-team">
+                                    <h6 th:text="${p.equipoVisitante.nombre}"></h6>
+                                </td>
+
+                            </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULTADOS -->
+            <div class="col-lg-6">
+                <div class="ms-content">
+                    <h4>Resultados recientes</h4>
+                    <div class="mc-table">
+                        <table>
+                            <tbody>
+
+                            <tr th:each="p : ${resultados}">
+
+                                <td class="left-team">
+                                    <h6 th:text="${p?.equipoLocal?.nombre}"
+                                        th:classappend="${p.golesLocal != null and p.golesVisitante != null and p.golesLocal > p.golesVisitante} ? 'text-success'">
+                                    </h6>
+                                </td>
+
+                                <td class="mt-content">
+
+                                    <div class="mc-op" th:text="${p?.torneo?.nombre}"></div>
+
+                                    <div class="mc-op"
+                                         th:text="${p.fecha != null ? #temporals.format(p.fecha,'dd/MM/yyyy HH:mm') : ''}">
+                                    </div>
+
+                                    <h4>
+                                        <span th:text="${p.golesLocal}"></span>
+                                        :
+                                        <span th:text="${p.golesVisitante}"></span>
+                                    </h4>
+
+                                    <div class="mc-op">
+                                        <span th:text="${p?.equipoLocal?.nombre}"></span>
+                                        vs
+                                        <span th:text="${p?.equipoVisitante?.nombre}"></span>
+                                    </div>
+
+                                </td>
+
+                                <td class="right-team">
+                                    <h6 th:text="${p?.equipoVisitante?.nombre}"
+                                        th:classappend="${p.golesVisitante != null and p.golesLocal != null and p.golesVisitante > p.golesLocal} ? 'text-success'">
+                                    </h6>
+                                </td>
+
+                            </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="latest-section">
+    <div class="container">
+
+        <div class="row" th:each="torneo : ${torneos}">
+
+            <div class="col-lg-4">
+
+                <div class="section-title">
+                    <h4 th:text="${torneo.nombre}"></h4>
+                </div>
+
+                <div class="points-table">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th class="th-o">#</th>
+                            <th>Equipo</th>
+                            <th class="th-o">PJ</th>
+                            <th class="th-o">G</th>
+                            <th class="th-o">E</th>
+                            <th class="th-o">P</th>
+                            <th class="th-o">PTS</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr th:each="pos, stat : ${tablas[torneo.id]}">
+
+                            <td th:text="${stat.index + 1}"></td>
+
+                            <td th:text="${pos.equipo.nombre}"></td>
+
+                            <td th:text="${pos.jugados}"></td>
+
+                            <td th:text="${pos.ganados}"></td>
+
+                            <td th:text="${pos.empatados}"></td>
+
+                            <td th:text="${pos.perdidos}"></td>
+
+                            <td th:text="${pos.puntos}"></td>
+
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<!-- JS -->
+<script th:src="@{/js/jquery-3.3.1.min.js}"></script>
+<script th:src="@{/js/bootstrap.min.js}"></script>
+<script th:src="@{/js/jquery.magnific-popup.min.js}"></script>
+<script th:src="@{/js/jquery.slicknav.js}"></script>
+<script th:src="@{/js/owl.carousel.min.js}"></script>
+<script th:src="@{/js/main.js}"></script>
+
+</body>
+</html>

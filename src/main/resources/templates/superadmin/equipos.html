@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout/superadmin-layout :: layout (~{::body})">
+
+<body>
+<section class="section spad">
+    <div class="container">
+
+        <div class="section-title">
+            <h3>
+                Equipos del Torneo
+                <span th:text="${torneo.nombre}"></span>
+            </h3>
+        </div>
+
+        <a th:href="@{'/superadmin/torneos/' + ${torneo.id} + '/equipos/nuevo'}"
+           class="primary-btn mb-4">
+            Nuevo Equipo
+        </a>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Activo</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="equipo : ${equipos}">
+                    <td th:text="${equipo.id}"></td>
+                    <td th:text="${equipo.nombre}"></td>
+                    <td th:text="${equipo.activo} ? 'Si' : 'No'"></td>
+                    <td>
+                        <a th:href="@{'/superadmin/torneos/' + ${torneo.id} + '/equipos/editar/' + ${equipo.id}}"
+                           class="btn btn-sm btn-warning">
+                            Editar
+                        </a>
+
+                        <a th:href="@{'/superadmin/torneos/' + ${torneo.id} + '/equipos/eliminar/' + ${equipo.id}}"
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('¿Seguro que desea eliminar este equipo?');">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section-title">
+            <h3>
+                Tabla de posiciones
+            </h3>
+
+            <table class="table table-bordered" th:if="${tabla != null}">
+                <thead class="table-dark">
+                <tr>
+                    <th>Equipo</th>
+                    <th>Pts</th>
+                    <th>J</th>
+                    <th>G</th>
+                    <th>E</th>
+                    <th>P</th>
+                    <th>DG</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="row : ${tabla}">
+                    <td th:text="${row.equipo.nombre}"></td>
+                    <td th:text="${row.puntos}"></td>
+                    <td th:text="${row.jugados}"></td>
+                    <td th:text="${row.ganados}"></td>
+                    <td th:text="${row.empatados}"></td>
+                    <td th:text="${row.perdidos}"></td>
+                    <td th:text="${row.diferenciaGol}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section-title">
+            <h3>
+                Resultados
+            </h3>
+
+            <table class="table table-striped" th:if="${partidos != null}">
+                <thead class="table-dark">
+                <tr>
+                    <th>Fecha</th>
+                    <th>Local</th>
+                    <th>Resultado</th>
+                    <th>Visitante</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${partidos}"
+                    th:if="${p.estado.name() == 'FINALIZADO'}">
+
+                    <td th:text="${#temporals.format(p.fecha, 'dd/MM/yyyy HH:mm')}"></td>
+                    <td th:text="${p.equipoLocal.nombre}"></td>
+                    <td>
+                        <strong th:text="${p.golesLocal}"></strong>
+                        -
+                        <strong th:text="${p.golesVisitante}"></strong>
+                    </td>
+                    <td th:text="${p.equipoVisitante.nombre}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section-title">
+            <h3>
+                Próximos partidos
+            </h3>
+
+            <table class="table table-striped" th:if="${partidos != null}">
+                <thead class="table-dark">
+                <tr>
+                    <th>Fecha</th>
+                    <th>Local</th>
+                    <th>Visitante</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${partidos}"
+                    th:if="${p.estado.name() == 'PROGRAMADO'}">
+                    <td th:text="${#temporals.format(p.fecha, 'dd/MM/yyyy HH:mm')}"></td>
+                    <td th:text="${p.equipoLocal.nombre}"></td>
+                    <td th:text="${p.equipoVisitante.nombre}"></td>
+                    <td th:text="${p.estado}"></td>
+                    <td>
+                        <a th:href="@{'/superadmin/torneos/' + ${torneo.id} + '/partidos/editar/' + ${p.id}}"
+                           class="btn btn-sm btn-warning">
+                            Editar
+                        </a>
+
+                        <a th:href="@{'/superadmin/torneos/' + ${torneo.id} + '/partidos/iniciar/' + ${p.id}}"
+                           class="btn btn-sm btn-primary"
+                           th:if="${p.estado.name() == 'PROGRAMADO'}">
+                            Iniciar
+                        </a>
+
+                        <a th:href="@{'/superadmin/torneos/' + ${torneo.id} + '/partidos/finalizar/' + ${p.id}}"
+                           class="btn btn-sm btn-success"
+                           th:if="${p.estado.name() == 'EN_CURSO'}">
+                            Finalizar
+                        </a>
+
+                        <a th:href="@{'/superadmin/torneos/' + ${torneo.id} + '/partidos/eliminar/' + ${p.id}}"
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('¿Seguro que desea eliminar este partido?');">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>
